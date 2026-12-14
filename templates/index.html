@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResumeMatch · Role finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header><div class="wrap brand"><span class="mark" aria-hidden="true">R</span>ResumeMatch</div></header>
+  <main class="wrap">
+    <section aria-labelledby="heading">
+      <h1 id="heading">Find roles for<br>your <em>resume.</em></h1>
+      <p class="intro">Compare your experience with the job descriptions in your catalog.</p>
+      <form method="post" enctype="multipart/form-data">
+        <label for="resume">Upload your resume</label>
+        <p class="hint" id="format">PDF or DOCX with selectable text · Up to 10 MB</p>
+        <input type="file" id="resume" name="resume" accept=".pdf,.docx" aria-describedby="format" required>
+        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        <button type="submit">Find matching roles <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+    {% if roles is defined %}
+    <section class="results" aria-labelledby="matches">
+      <h2 id="matches">Matching roles</h2>
+      <p class="hint filename">{{ filename }}</p>
+      {% if roles %}
+      <ol>
+        {% for role in roles %}
+        <li>
+          <div class="row"><h3>{{ role.job_role }}</h3><span class="fit">{{ role.fit }}</span></div>
+          <details><summary>View job description</summary><p>{{ role.job_description_text }}</p></details>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      <p>No named role in the catalog received a Good Fit or Potential Fit prediction.</p>
+      {% endif %}
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

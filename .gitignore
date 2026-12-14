@@ -1,0 +1,27 @@
+# Local Python environments
+.venv/
+.venv-*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*_local.ipynb
+.pytest_cache/
+.mypy_cache/
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+uploads/
+instance/
+*.pdf
+*.docx

@@ -1,0 +1,9 @@
+-r requirements.txt
+datasets>=3.5,<5 ; python_version < "3.13"
+spacy>=3.8.7,<3.9 ; python_version < "3.13"
+jupyterlab>=4.4,<5 ; python_version < "3.13"
+ipykernel>=6.29,<8 ; python_version < "3.13"
+spacy==3.8.16 ; python_version >= "3.13"
+datasets>=4,<6 ; python_version >= "3.13"
+jupyterlab==4.6.1 ; python_version >= "3.13"
+ipykernel==7.3.0 ; python_version >= "3.13"

@@ -1,0 +1,6 @@
+{
+  "id": "resume",
+  "title": "ResumeMatch | Job Role Recommendations",
+  "port": 5006,
+  "notebook": "resume_matcher.ipynb"
+}
